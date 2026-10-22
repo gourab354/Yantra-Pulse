@@ -1,0 +1,24 @@
+# PlatformIO
+.pio
+.pioenvs
+.piolibdeps
+
+# IDEs
+.vscode/
+.idea/
+.history/
+
+# KiCad Backup files
+*.kicad_pcb-bak
+*.kicad_sch-bak
+*-bak
+*.bck
+
+# Python
+__pycache__/
+*.py[cod]
+
+# OS
+Thumbs.db
+Desktop.ini
+.DS_Store

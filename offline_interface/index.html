@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yantra-Pulse - Offline Industrial Health Pod</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Navigation Bar -->
+    <header class="navbar">
+      <div class="brand">
+        <div class="brand-icon">
+          <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2.5" fill="none">
+            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">Yantra-Pulse</div>
+          <div class="brand-subtitle">Retrofit Predictive Maintenance for MSME Belts (Howrah / Belur)</div>
+        </div>
+      </div>
+      <div class="nav-controls">
+        <div class="badge-internet">
+          <span class="pulse-dot"></span>
+          <span>Zero-Internet Mode (Direct GSM)</span>
+        </div>
+        <div id="machineStateBadge" class="status-badge state-normal">
+          ISO Zone A/B: NORMAL
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Grid -->
+    <main class="dashboard-grid">
+      <!-- Top Metrics Row -->
+      <section class="metric-card" id="cardVib">
+        <div class="card-header">
+          <span class="card-tag">ISO 10816-3 Standard</span>
+          <span class="card-icon">&#9889;</span>
+        </div>
+        <div class="metric-label">Vibration Velocity RMS</div>
+        <div class="metric-display">
+          <span id="valVib" class="metric-num">1.24</span>
+          <span class="metric-unit">mm/s</span>
+        </div>
+        <div class="bar-container">
+          <div id="barVib" class="bar-fill fill-normal" style="width: 25%;"></div>
+        </div>
+        <div class="metric-footer">
+          <span>Alert: &gt; 2.8 mm/s</span>
+          <span>Trip: &gt; 4.5 mm/s</span>
+        </div>
+      </section>
+
+      <section class="metric-card" id="cardCurrent">
+        <div class="card-header">
+          <span class="card-tag">SCT-013 Split-Core CT</span>
+          <span class="card-icon">&#9881;</span>
+        </div>
+        <div class="metric-label">Motor Phase Current (RMS)</div>
+        <div class="metric-display">
+          <span id="valCurrent" class="metric-num">19.2</span>
+          <span class="metric-unit">Amperes</span>
+        </div>
+        <div class="bar-container">
+          <div id="barCurrent" class="bar-fill fill-normal" style="width: 55%;"></div>
+        </div>
+        <div class="metric-footer">
+          <span>30 HP Induction Motor</span>
+          <span id="loadPercent">64% Load</span>
+        </div>
+      </section>
+
+      <section class="metric-card" id="cardTemp">
+        <div class="card-header">
+          <span class="card-tag">Bearing Housing Skin</span>
+          <span class="card-icon">&#127777;</span>
+        </div>
+        <div class="metric-label">Bearing Temperature</div>
+        <div class="metric-display">
+          <span id="valTemp" class="metric-num">43.8</span>
+          <span class="metric-unit">&deg;C</span>
+        </div>
+        <div class="bar-container">
+          <div id="barTemp" class="bar-fill fill-normal" style="width: 45%;"></div>
+        </div>
+        <div class="metric-footer">
+          <span>Threshold: 75.0 &deg;C</span>
+          <span style="color: var(--emerald);">Normal Thermal Rise</span>
+        </div>
+      </section>
+
+      <!-- Center FFT Waterfall & Spectral Analysis -->
+      <section class="card-large">
+        <div class="section-title-row">
+          <div>
+            <h2 class="section-title">On-Device Edge FFT Spectrum Analysis</h2>
+            <p class="section-desc">Processed via ESP32 Core 0 (2048-point Hanning Window). Detecting fundamental harmonics without cloud latency.</p>
+          </div>
+          <div class="fault-badge-box">
+            <span class="fault-indicator" id="diagnosticText">Primary Diagnosis: Machine Healthy</span>
+          </div>
+        </div>
+
+        <div class="canvas-wrapper">
+          <canvas id="fftCanvas"></canvas>
+          <div class="spectrum-legend">
+            <span class="legend-item"><span class="legend-color legend-1x"></span> 1X RPM Unbalance (24.0 Hz)</span>
+            <span class="legend-item"><span class="legend-color legend-2x"></span> 2X/3X Misalignment (48/72 Hz)</span>
+            <span class="legend-item"><span class="legend-color legend-bearing"></span> High-Freq Bearing Band (1.2 - 2.5 kHz)</span>
+          </div>
+        </div>
+
+        <div class="harmonic-grid">
+          <div class="harmonic-box">
+            <div class="harmonic-name">1X Harmonic</div>
+            <div id="harm1X" class="harmonic-val">0.38 mm/s</div>
+            <div class="harmonic-sub">Static Unbalance</div>
+          </div>
+          <div class="harmonic-box">
+            <div class="harmonic-name">2X Harmonic</div>
+            <div id="harm2X" class="harmonic-val">0.14 mm/s</div>
+            <div class="harmonic-sub">Angular Misalign</div>
+          </div>
+          <div class="harmonic-box">
+            <div class="harmonic-name">3X Harmonic</div>
+            <div id="harm3X" class="harmonic-val">0.06 mm/s</div>
+            <div class="harmonic-sub">Looseness / Casing</div>
+          </div>
+          <div class="harmonic-box">
+            <div class="harmonic-name">Bearing Noise Floor</div>
+            <div id="harmBearing" class="harmonic-val">0.12 g</div>
+            <div class="harmonic-sub">BPFI / BPFO Wear</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Column: Offline Notification Engine -->
+      <section class="card-panel">
+        <h3 class="panel-title">Autonomous GSM Notification Engine</h3>
+        <p class="panel-desc">Direct Cellular Telephony (Voice Call + Multilingual SMS) with zero dependencies on factory Wi-Fi or broadband.</p>
+
+        <!-- Fault Simulator Controls -->
+        <div class="simulation-group">
+          <label class="control-label">Inject Machine Fault Condition (Simulation):</label>
+          <div class="sim-buttons">
+            <button class="sim-btn active" onclick="setFaultScenario('normal')">Normal Baseline</button>
+            <button class="sim-btn" onclick="setFaultScenario('unbalance')">1X Unbalance</button>
+            <button class="sim-btn" onclick="setFaultScenario('misalignment')">2X Misaligned</button>
+            <button class="sim-btn" onclick="setFaultScenario('bearing')">Bearing Wear</button>
+            <button class="sim-btn btn-jam" onclick="setFaultScenario('jamming')">Rotor Jamming</button>
+          </div>
+        </div>
+
+        <!-- Supervisor Alert Preview -->
+        <div class="sms-preview-card">
+          <div class="sms-header">
+            <span>&#128241; Cellular SMS Preview</span>
+            <select id="langSelect" onchange="renderSmsPreview()">
+              <option value="BEN">বাংলা (Bengali)</option>
+              <option value="HIN">हिन्दी (Hindi)</option>
+              <option value="ENG">English</option>
+            </select>
+          </div>
+          <div id="smsBody" class="sms-body">
+            <!-- Dynamically populated -->
+          </div>
+          <div class="sms-meta">
+            <span>Encoding: UCS-2 Native Regional</span>
+            <span>Delivery: Direct GSM Tower</span>
+          </div>
+        </div>
+
+        <div class="action-buttons">
+          <button class="btn btn-call" onclick="simulateCall()">&#128222; Test Automated Emergency Phone Call</button>
+          <button class="btn btn-buzzer" onclick="toggleBuzzerSound()">&#128266; Toggle 90dB Shop Buzzer Audio</button>
+        </div>
+      </section>
+
+      <!-- Bottom Cluster Economic ROI Box -->
+      <section class="card-wide">
+        <div class="roi-container">
+          <div class="roi-header">
+            <h3>Howrah / Liluah Foundry & Machining Cluster Savings Impact</h3>
+            <p>Based on 20-50 HP induction motor downtime costs of ₹20,000 - ₹75,000 per day.</p>
+          </div>
+          <div class="roi-stats">
+            <div class="roi-item">
+              <div class="roi-figure">₹2,430</div>
+              <div class="roi-lbl">Hardware BOM Cost</div>
+            </div>
+            <div class="roi-item">
+              <div class="roi-figure">&lt; 5 Mins</div>
+              <div class="roi-lbl">Retrofit Clamp-On Install</div>
+            </div>
+            <div class="roi-item">
+              <div class="roi-figure">₹1,80,000+</div>
+              <div class="roi-lbl">Avg. Breakdown Loss Avoided</div>
+            </div>
+            <div class="roi-item">
+              <div class="roi-figure">0.00 ms</div>
+              <div class="roi-lbl">Cloud Latency (Edge DSP)</div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <audio id="alarmAudio" preload="auto"></audio>
+  <script src="app.js"></script>
+</body>
+</html>
