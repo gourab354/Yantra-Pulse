@@ -22,7 +22,25 @@
 
 ---
 
-## 2. Production Files & Deliverables
+## 2. 3D Printable Industrial Enclosure & CAD Renders
+
+#### Prototype SensorPod Enclosure Deployed on Industrial Motor:
+![Yantra-Pulse Enclosure Motor Mount Deployment](Pics/yantra_pulse_prototype_enclosure.jpg)
+
+#### 3D STL CAD Model Views:
+| Assembled Isometric View ($87.0 \times 63.0 \times 33.0\text{ mm}$) | Exploded Assembly & Standoff Alignment |
+| :---: | :---: |
+| ![Yantra-Pulse Assembled Enclosure](Pics/enclosure_isometric_assembled.png) | ![Yantra-Pulse Exploded Enclosure](Pics/enclosure_exploded_view.png) |
+
+| Base Chassis (PCB Standoffs, N52 Magnet Pocket) | Top Lid (OLED Display Window, 3x LEDs, Buzzer Grill) |
+| :---: | :---: |
+| ![Base Chassis CAD](Pics/enclosure_base_cad.png) | ![Top Lid CAD](Pics/enclosure_lid_cad.png) |
+
+> 🌐 **Interactive 3D WebGL Inspector:** Open [`hardware/enclosure/enclosure_3d_viewer.html`](enclosure/enclosure_3d_viewer.html) in any browser to rotate, pan, toggle wireframe, and inspect models directly in 3D!
+
+---
+
+## 3. Production Files & Deliverables
 
 | File | Location | Purpose |
 | :--- | :--- | :--- |

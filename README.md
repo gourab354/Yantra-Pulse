@@ -29,6 +29,29 @@
 
 ---
 
+## 📦 Industrial Enclosure & 3D CAD Showcase (Watertight STL)
+
+#### Field Deployment Prototype: Rugged IP65 Enclosure on Induction Motor
+![Yantra-Pulse Enclosure Motor Mount Deployment](hardware/Pics/yantra_pulse_prototype_enclosure.jpg)
+
+#### 3D STL CAD Model Views (Base, Lid & Assembly):
+| Assembled Isometric View ($87.0 \times 63.0 \times 33.0\text{ mm}$) | Exploded Assembly & Internal Standoff Alignment |
+| :---: | :---: |
+| ![Yantra-Pulse Assembled Enclosure](hardware/Pics/enclosure_isometric_assembled.png) | ![Yantra-Pulse Exploded Enclosure](hardware/Pics/enclosure_exploded_view.png) |
+
+| Base Chassis: 4x PCB Standoffs, N52 Magnet Pocket & Ports | Top Lid: OLED Display Window, 3x LEDs & Buzzer Grill |
+| :---: | :---: |
+| ![Base Chassis CAD](hardware/Pics/enclosure_base_cad.png) | ![Top Lid CAD](hardware/Pics/enclosure_lid_cad.png) |
+
+* **Watertight 3D Printable Binary STL Files:**
+  * Base Chassis: [`hardware/enclosure/YantraPulse_Base.stl`](hardware/enclosure/YantraPulse_Base.stl)
+  * Top Cover: [`hardware/enclosure/YantraPulse_Lid.stl`](hardware/enclosure/YantraPulse_Lid.stl)
+  * Full Mated Assembly: [`hardware/enclosure/YantraPulse_Assembly.stl`](hardware/enclosure/YantraPulse_Assembly.stl)
+* 🌐 **Interactive 3D WebGL Inspector:** Open [`hardware/enclosure/enclosure_3d_viewer.html`](hardware/enclosure/enclosure_3d_viewer.html) in any browser to rotate, pan, toggle wireframe, and inspect models directly in 3D!
+* 📖 **Slicing & Assembly Guide:** See [`hardware/enclosure/README.md`](hardware/enclosure/README.md) for PETG/ABS print settings, infill density, and hardware fastener BOM.
+
+---
+
 ## 📂 Repository Structure
 
 ```

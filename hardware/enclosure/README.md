@@ -7,6 +7,22 @@
 
 ---
 
+## 📸 Visual Gallery & 3D CAD Renders
+
+#### Real-World Deployment Preview (Rugged IP65 Enclosure on Induction Motor):
+![Yantra-Pulse Enclosure Motor Mount Deployment](yantra_pulse_prototype_enclosure.jpg)
+
+#### 3D STL CAD Model Views:
+| Assembled Isometric View ($87.0 \times 63.0 \times 33.0\text{ mm}$) | Exploded Assembly & Standoff Alignment |
+| :---: | :---: |
+| ![Yantra-Pulse Assembled Enclosure](enclosure_isometric_assembled.png) | ![Yantra-Pulse Exploded Enclosure](enclosure_exploded_view.png) |
+
+| Base Chassis (PCB Standoffs, N52 Magnet Pocket) | Top Lid (OLED Display Window, 3x LEDs, Buzzer Grill) |
+| :---: | :---: |
+| ![Base Chassis CAD](enclosure_base_cad.png) | ![Top Lid CAD](enclosure_lid_cad.png) |
+
+---
+
 ## 1. 3D STL CAD Model Files
 
 | File | Purpose | Key Specifications |
