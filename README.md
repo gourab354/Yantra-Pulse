@@ -42,12 +42,17 @@ Yantra-Pulse/
 │   │   ├── BACK_COPPER.svg                   # Back Copper Layer (B.Cu - Solid Ground Plane)
 │   │   ├── YantraPulse_Schematic.svg         # High-Resolution ISO Title Block Schematic
 │   │   └── interactive_pcb_viewer.html       # Standalone Interactive Web PCB Inspector
+│   ├── enclosure/                            # 3D Printable Industrial Enclosure (CAD & STL Files)
+│   │   ├── YantraPulse_Base.stl              # Lower Chassis Base with Standoffs & Magnet Pocket
+│   │   ├── YantraPulse_Lid.stl               # Top Cover with OLED Window, Buzzer Grill & Lightpipes
+│   │   ├── YantraPulse_Assembly.stl          # Complete Mated Enclosure Assembly
+│   │   ├── enclosure_3d_viewer.html          # Interactive WebGL 3D STL Inspector (Three.js)
+│   │   └── README.md                         # 3D Printing & Mechanical Assembly Manual
 │   ├── kicad/
-│   │   ├── YantraPulse_SensorPod.kicad_pro   # KiCad Project File
-│   │   ├── YantraPulse_SensorPod.kicad_sch   # KiCad Schematic File
-│   │   ├── YantraPulse_SensorPod.kicad_pcb   # KiCad Production PCB File
-│   │   ├── YantraPulse_SensorPod.net         # Standard KiCad Netlist
-│   │   ├── YantraPulse_CPL.csv               # Automated SMT Pick & Place Centroid File
+│   │   ├── yantra_pulse.kicad_pcb            # KiCad Production PCB File (80x56mm)
+│   │   ├── yantra_pulse.kicad_pro            # KiCad Project Configuration
+│   │   ├── bom.csv                           # Full Itemized Bill of Materials
+│   │   ├── positions.csv                     # Automated SMT Pick & Place Centroid File
 │   │   └── exports/
 │   │       ├── YantraPulse_Schematic.pdf     # Vector Printable Schematic PDF
 │   │       ├── YantraPulse_PCB_Top.svg       # Board Outline & Layout SVG
