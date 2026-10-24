@@ -15,23 +15,45 @@
 
 ---
 
+## 🛠️ Hardware & PCB Design Showcase (Rev A Verified)
+
+#### 80 x 56 mm 2-Layer KiCad Production Layout Preview:
+![Yantra-Pulse PCB Layout Preview](hardware/Pics/yantra_pulse_layout_preview.png)
+
+#### KiCad CAD Layer Views (Red F.Cu Copper Zones & Green B.Cu Ground Shield):
+| Top Copper (F.Cu) & Routing | Bottom Copper (B.Cu) Solid Ground Shield |
+| :---: | :---: |
+| ![Front Copper CAD View](hardware/Pics/FRONT_COPPER.svg) | ![Back Copper Ground Layer](hardware/Pics/BACK_COPPER.svg) |
+
+> 🌐 **Interactive Web Inspector:** Open [`hardware/Pics/interactive_pcb_viewer.html`](hardware/Pics/interactive_pcb_viewer.html) in any browser to inspect layers, zoom/pan, and examine traces with zero software installation required!
+
+---
+
 ## 📂 Repository Structure
 
 ```
 Yantra-Pulse/
 ├── hardware/
+│   ├── README.md                             # Hardware Showcase & Visual Gallery (Pics, 3D Renders, Specs)
+│   ├── Pics/                                 # Visual PCB Gallery (No KiCad Needed to View!)
+│   │   ├── PER_R.svg                         # 3D Isometric Hardware Perspective Render
+│   │   ├── TOP_R.svg                         # Top Orthographic Component Layout Render
+│   │   ├── FRONT_COPPER.svg                  # Front Copper Layer (F.Cu - Traces & Power Rails)
+│   │   ├── BACK_COPPER.svg                   # Back Copper Layer (B.Cu - Solid Ground Plane)
+│   │   ├── YantraPulse_Schematic.svg         # High-Resolution ISO Title Block Schematic
+│   │   └── interactive_pcb_viewer.html       # Standalone Interactive Web PCB Inspector
 │   ├── kicad/
-│   │   ├── YantraPulse_SensorPod.kicad_pro       # KiCad 10 Project
-│   │   ├── YantraPulse_SensorPod.kicad_sch       # KiCad 10 Schematic File
-│   │   ├── YantraPulse_SensorPod.kicad_pcb       # KiCad 10 PCB File
-│   │   ├── generate_kicad.py                     # Automated Python KiCad Generator
+│   │   ├── YantraPulse_SensorPod.kicad_pro   # KiCad Project File
+│   │   ├── YantraPulse_SensorPod.kicad_sch   # KiCad Schematic File
+│   │   ├── YantraPulse_SensorPod.kicad_pcb   # KiCad Production PCB File
+│   │   ├── YantraPulse_SensorPod.net         # Standard KiCad Netlist
+│   │   ├── YantraPulse_CPL.csv               # Automated SMT Pick & Place Centroid File
 │   │   └── exports/
-│   │       ├── YantraPulse_Schematic.pdf         # Vector Printable Schematic PDF
-│   │       ├── YantraPulse_SensorPod.svg         # Vector Schematic Drawing
-│   │       ├── YantraPulse_PCB_Top.svg           # Board Outline & Layout SVG
-│   │       └── YantraPulse_BOM.csv               # KiCad-generated BOM
-│   ├── CIRCUIT_DESIGN_GUIDE.md                   # Deep Engineering Breakdown
-│   └── BOM_ANALYSIS.md                           # Cost Analysis & Component Sourcing
+│   │       ├── YantraPulse_Schematic.pdf     # Vector Printable Schematic PDF
+│   │       ├── YantraPulse_PCB_Top.svg       # Board Outline & Layout SVG
+│   │       └── YantraPulse_BOM.csv           # KiCad-generated BOM
+│   ├── CIRCUIT_DESIGN_GUIDE.md               # Deep Engineering Circuit Breakdown
+│   └── BOM_ANALYSIS.md                       # Cost Analysis & Component Sourcing
 ├── firmware/
 │   ├── src/
 │   │   ├── Config.h                              # Pins, FFT Window, ISO Thresholds

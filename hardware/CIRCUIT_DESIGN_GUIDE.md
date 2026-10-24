@@ -46,12 +46,17 @@ The Yantra-Pulse SensorPod is engineered for harsh industrial environments (foun
 ## 2. Deep-Dive: Sub-Circuit Specifications & Calculations
 
 ### Block 1: Industrial Power Supply & Transient Protection
-* **Input Range:** 9V to 28V DC (compatible with 12V automotive/battery, 24V PLC/DIN-rail supplies).
-* **TVS Surge Suppression:** **SMAJ24A** transient voltage suppressor diode rated for 400W peak pulse power at $10/1000\mu\text{s}$. Clamps high-voltage inductive switching spikes from nearby contactors, induction furnaces, and cupola blowers.
-* **Overcurrent Protection:** Resettable PPTC Fuse (1.5A trip, 0.75A hold) in 1812 SMD package.
-* **Reverse-Polarity Protection:** **AO3401 / DMG2305 P-Channel MOSFET** installed on high-side with Gate tied to GND through a $100\text{ k}\Omega$ pull-down resistor and a 12V Zener diode clamp. This eliminates the 0.7V forward diode drop of standard silicon diodes, ensuring near-zero heat dissipation under continuous 1.5A load.
-* **Step-Down Buck:** **MP1584EN** high-efficiency synchronous step-down converter switching at 1.5 MHz. Converts $12\text{V}/24\text{V} \to 5.0\text{V}$ with $>90\%$ efficiency.
-* **Clean 3.3V System LDO:** **AMS1117-3.3** SOT-223 regulator delivering up to 800mA for the ESP32 and sensitive analog circuitry, decoupled by $10\mu\text{F}$ ceramic and $100\text{nF}$ MLCC capacitors.
+* **Input Range:** 12V to 24V DC (KF128 screw terminal). Designed for standard industrial 12V/24V PLC and machine control rails.
+* **TVS Surge Suppression:** **SMAJ24A** transient voltage suppressor diode rated for 400W peak pulse power. Clamps high-voltage inductive switching spikes (breakdown begins around 26.7V, protecting the MP1584's 30V absolute maximum input).
+* **Overcurrent Protection:** Resettable PPTC Fuse ($F_1$, 1.5A trip, 0.75A hold) in 1206 SMD package.
+* **Reverse-Polarity Protection:** **AO3401A P-Channel MOSFET ($Q_1$)** installed on high-side. Because $V_{gs(\text{max})} = \pm 12\text{V}$, the gate is clamped by a **10V Zener Diode ($DZ_1$, BZT52C10)** and biased via a $100\text{ k}\Omega$ pull-down resistor ($R_1$). This eliminates diode forward drops while preventing gate oxide breakdown under 24V inputs.
+* **Step-Down Buck Regulator:** **MP1584EN ($U_2$)** high-efficiency step-down converter:
+  * Pin 7: $V_{\text{IN}}$, Pin 8: BST (Bootstrap with $100\text{ nF}$ ceramic $C_3$).
+  * Feedback divider: $R_3 = 210\text{ k}\Omega\ 1\%$ and $R_4 = 40.2\text{ k}\Omega\ 1\%$ precisely sets $V_{\text{OUT}} = 5.0\text{V}$.
+  * Power Inductor ($L_1$): **15 µH 3A** shielded power inductor.
+  * Freewheeling Diode ($D_2$): **SS34** 3A 40V Schottky barrier diode.
+  * Frequency resistor ($R_5$): $100\text{ k}\Omega$; Compensation ($C_5$): $150\text{ pF}$.
+* **Clean 3.3V System LDO:** **AMS1117-3.3 ($U_3$)** SOT-223 regulator delivering up to 800mA for the ESP32 and sensitive analog circuitry, decoupled by $10\mu\text{F}$ and $100\text{nF}$ capacitors.
 
 ---
 

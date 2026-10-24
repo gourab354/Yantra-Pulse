@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yantra-Pulse Rev A — Interactive PCB Inspector</title>
+  <style>
+    :root {
+      --bg: #000000;
+      --card-bg: #090e17;
+      --border: #1e293b;
+      --accent: #ffd700;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      overflow: hidden;
+    }
+    header {
+      background: #050a12;
+      border-bottom: 1px solid var(--border);
+      padding: 12px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 20;
+    }
+    .badge {
+      background: linear-gradient(135deg, #16a34a, #22c55e);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      letter-spacing: 0.5px;
+    }
+    .nav-tabs {
+      display: flex;
+      gap: 8px;
+    }
+    .tab-btn {
+      background: #0f172a;
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      padding: 8px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+    .tab-btn:hover { background: #1e293b; color: #fff; }
+    .tab-btn.active {
+      background: #0284c7;
+      color: #fff;
+      border-color: #38bdf8;
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.4);
+    }
+    main {
+      display: flex;
+      flex: 1;
+      overflow: hidden;
+    }
+    .viewport {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      background: radial-gradient(circle at center, #071726 0%, #000000 85%);
+      overflow: auto;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .viewer-container {
+      max-width: 95%;
+      max-height: 95%;
+      border-radius: 8px;
+      box-shadow: 0 30px 60px -12px rgba(0,0,0,0.95);
+      transition: transform 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #viewerImg {
+      max-width: 100%;
+      max-height: 80vh;
+      border-radius: 8px;
+      display: block;
+    }
+    #svgObject {
+      width: 100%;
+      height: auto;
+      max-height: 80vh;
+      display: none;
+    }
+    .controls {
+      position: absolute;
+      bottom: 24px;
+      left: 24px;
+      background: rgba(9, 14, 23, 0.9);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      padding: 8px 16px;
+      border-radius: 8px;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      z-index: 10;
+    }
+    .ctrl-btn {
+      background: #1e293b;
+      color: #fff;
+      border: 1px solid #334155;
+      padding: 6px 12px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .ctrl-btn:hover { background: #334155; border-color: #38bdf8; }
+    .sidebar {
+      width: 380px;
+      background: #050a12;
+      border-left: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      padding: 16px;
+      gap: 14px;
+      overflow-y: auto;
+    }
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+    }
+    .card-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #38bdf8;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .stat-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      font-size: 12px;
+    }
+    .stat-item {
+      background: #000000;
+      padding: 8px;
+      border-radius: 6px;
+      border: 1px solid #1e293b;
+    }
+    .stat-label { color: var(--text-muted); font-size: 10px; }
+    .stat-val { font-weight: 700; color: #ffd700; font-size: 13px; }
+    .pin-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11px;
+      margin-top: 6px;
+    }
+    .pin-table th, .pin-table td {
+      padding: 5px 8px;
+      text-align: left;
+      border-bottom: 1px solid #1e293b;
+    }
+    .pin-table th { color: var(--text-muted); background: #000; }
+  </style>
+</head>
+<body>
+  <header>
+    <div style="display:flex; align-items:center; gap:12px;">
+      <span class="badge">Rev A Verified</span>
+      <div>
+        <h1 style="font-size:17px; font-weight:700; color:#fff;">Yantra-Pulse — Hardware &amp; PCB Inspector</h1>
+        <p style="font-size:12px; color:var(--text-muted);">80 x 56 mm Production KiCad Layout (Zero Software Installation Required)</p>
+      </div>
+    </div>
+    <div class="nav-tabs">
+      <button class="tab-btn active" onclick="switchView('preview')">KiCad Layout Render</button>
+      <button class="tab-btn" onclick="switchView('front_cu')">F.Cu + B.Cu CAD View</button>
+      <button class="tab-btn" onclick="switchView('back_cu')">Solid Ground Plane (B.Cu)</button>
+      <button class="tab-btn" onclick="switchView('per')">3D Perspective Render</button>
+      <button class="tab-btn" onclick="switchView('sch')">Schematic Sheet</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="viewport">
+      <div class="viewer-container" id="viewHolder">
+        <img id="viewerImg" src="yantra_pulse_layout_preview.png" alt="Yantra-Pulse PCB Preview" />
+        <object id="svgObject" data="FRONT_COPPER.svg" type="image/svg+xml"></object>
+      </div>
+      <div class="controls">
+        <button class="ctrl-btn" onclick="zoom(1.2)">Zoom +</button>
+        <button class="ctrl-btn" onclick="zoom(0.8)">Zoom -</button>
+        <button class="ctrl-btn" onclick="resetZoom()">Reset</button>
+        <span style="font-size:12px; color:var(--text-muted);">Scale: <strong id="zoomLevel" style="color:#38bdf8;">100%</strong></span>
+      </div>
+    </div>
+
+    <aside class="sidebar">
+      <div class="card">
+        <div class="card-title">
+          <span>Board Metrics</span>
+          <span style="color:#4ade80; font-size:11px;">0 DRC Errors</span>
+        </div>
+        <div class="stat-grid">
+          <div class="stat-item"><div class="stat-label">Dimensions</div><div class="stat-val">80.0 x 56.0 mm</div></div>
+          <div class="stat-item"><div class="stat-label">Footprints</div><div class="stat-val">54 Components</div></div>
+          <div class="stat-item"><div class="stat-label">Tracks / Vias</div><div class="stat-val">360 / 66 Vias</div></div>
+          <div class="stat-item"><div class="stat-label">Layers</div><div class="stat-val">2-Layer FR-4</div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Power Circuit Specifications</div>
+        <div style="font-size:11px; line-height:1.6; color:#cbd5e1;">
+          <p><strong>Input Voltage:</strong> 12V - 24V DC (KF128 Screw Terminal J1)</p>
+          <p><strong>TVS Diode:</strong> SMAJ24A (Clamps transients at 26.7V)</p>
+          <p><strong>Buck Regulator:</strong> MP1584EN (5.0V output, 15&#181;H Inductor L1)</p>
+          <p><strong>Reverse Protection:</strong> AO3401A + 10V Zener DZ1 + 100k R1</p>
+          <p><strong>GSM Buffer:</strong> 1000&#181;F Radial C13 + 100&#181;F Tant C14</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">ESP32 Pin Mapping</div>
+        <table class="pin-table">
+          <thead>
+            <tr><th>Signal</th><th>GPIO</th><th>Pin</th><th>Target Subsystem</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>CT ADC</strong></td><td>GPIO34</td><td>6</td><td>SCT-013 33&#937; Burden</td></tr>
+            <tr><td><strong>LED G/Y/R</strong></td><td>25/26/27</td><td>10-12</td><td>ISO 10816 Tri-Color</td></tr>
+            <tr><td><strong>Buzzer</strong></td><td>GPIO14</td><td>13</td><td>90dB Siren Driver Q2</td></tr>
+            <tr><td><strong>Modem RX/TX</strong></td><td>GPIO16/17</td><td>27-28</td><td>SIM800L / A7670C UART</td></tr>
+            <tr><td><strong>Modem PWR</strong></td><td>GPIO4</td><td>26</td><td>Modem Hardware Toggle</td></tr>
+            <tr><td><strong>I2C SDA/SCL</strong></td><td>GPIO21/22</td><td>33, 36</td><td>MPU-9250 &amp; OLED</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </aside>
+  </main>
+
+  <script>
+    let currentZoom = 1.0;
+    const holder = document.getElementById('viewHolder');
+    const zoomText = document.getElementById('zoomLevel');
+    const viewerImg = document.getElementById('viewerImg');
+    const svgObj = document.getElementById('svgObject');
+
+    function switchView(type) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      event.target.classList.add('active');
+      if(type === 'preview') {
+        viewerImg.style.display = 'block';
+        svgObj.style.display = 'none';
+        viewerImg.src = 'yantra_pulse_layout_preview.png';
+      } else {
+        viewerImg.style.display = 'none';
+        svgObj.style.display = 'block';
+        if(type === 'front_cu') svgObj.data = 'FRONT_COPPER.svg';
+        else if(type === 'back_cu') svgObj.data = 'BACK_COPPER.svg';
+        else if(type === 'per') svgObj.data = 'PER_R.svg';
+        else if(type === 'sch') svgObj.data = 'YantraPulse_Schematic.svg';
+      }
+      resetZoom();
+    }
+
+    function zoom(factor) {
+      currentZoom *= factor;
+      if(currentZoom < 0.4) currentZoom = 0.4;
+      if(currentZoom > 4.0) currentZoom = 4.0;
+      holder.style.transform = `scale(${currentZoom})`;
+      zoomText.innerText = Math.round(currentZoom * 100) + '%';
+    }
+
+    function resetZoom() {
+      currentZoom = 1.0;
+      holder.style.transform = 'scale(1)';
+      zoomText.innerText = '100%';
+    }
+  </script>
+</body>
+</html>

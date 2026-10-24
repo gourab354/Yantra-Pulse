@@ -25,11 +25,12 @@
 #define PIN_GSM_RST         5     // GSM Hardware Reset Pin
 #define GSM_BAUD_RATE       9600  // Standard SIM800L / A7670C Baud
 
-// Local Shop-Floor Audible & Visual Alarm Indicators
-#define PIN_BUZZER          25    // 90dB Piezo Buzzer (NPN 2N2222 Driver)
-#define PIN_LED_GREEN       12    // ISO Zone A/B Normal Operation
-#define PIN_LED_YELLOW      14    // ISO Zone C Warning / Misalignment
-#define PIN_LED_RED         27    // ISO Zone D Critical Trip / Jamming
+// Local Shop-Floor Audible & Visual Alarm Indicators (Rev A PCB Routing)
+#define PIN_BUZZER          14    // 90dB Piezo Buzzer (MMBT2222A Driver Q2, Pin 13)
+#define PIN_LED_GREEN       25    // ISO Zone A/B Normal Operation (Pin 10)
+#define PIN_LED_YELLOW      26    // ISO Zone C Warning / Misalignment (Pin 11)
+#define PIN_LED_RED         27    // ISO Zone D Critical Trip / Jamming (Pin 12)
+#define PIN_MODEM_PWRKEY    4     // Cellular Modem Hardware Power Toggle (Pin 26)
 
 // --- Edge DSP Vibration & Current Sampling Parameters ---
 #define FFT_SAMPLES         1024  // 1024 or 2048-point Fast Fourier Transform

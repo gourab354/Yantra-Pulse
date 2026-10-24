@@ -1,0 +1,386 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 850" width="100%" height="100%" style="background:#000000; font-family:Inter,-apple-system,sans-serif;">
+<defs>
+      <!-- PCB Substrate Gradient (Matte Forest Green like Image 1/3/4) -->
+      <linearGradient id="pcbMatteGreen" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#1e3a24"/>
+        <stop offset="40%" stop-color="#142c1b"/>
+        <stop offset="100%" stop-color="#0a1a0f"/>
+      </linearGradient>
+      <!-- Gold ENIG Contact Fingers & Traces -->
+      <linearGradient id="enigGold" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#fff066"/>
+        <stop offset="35%" stop-color="#ffd700"/>
+        <stop offset="85%" stop-color="#d4af37"/>
+        <stop offset="100%" stop-color="#aa820a"/>
+      </linearGradient>
+      <!-- USB Metal Shield Gradient -->
+      <linearGradient id="usbSilver" x1="0%" y1="0%" x2="100%" y2="30%">
+        <stop offset="0%" stop-color="#ffffff"/>
+        <stop offset="25%" stop-color="#cbd5e1"/>
+        <stop offset="70%" stop-color="#94a3b8"/>
+        <stop offset="100%" stop-color="#475569"/>
+      </linearGradient>
+      <!-- IC Molded Epoxy Package -->
+      <linearGradient id="chipBody" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#2d3748"/>
+        <stop offset="50%" stop-color="#1a202c"/>
+        <stop offset="100%" stop-color="#111827"/>
+      </linearGradient>
+      <!-- Crystal Gold/Ceramic Body -->
+      <linearGradient id="crystalBody" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#fef08a"/>
+        <stop offset="60%" stop-color="#facc15"/>
+        <stop offset="100%" stop-color="#ca8a04"/>
+      </linearGradient>
+      <!-- 3D Component Drop Shadow -->
+      <filter id="softShadow" x="-15%" y="-15%" width="130%" height="130%">
+        <feDropShadow dx="3" dy="6" stdDeviation="5" flood-color="#000000" flood-opacity="0.85"/>
+      </filter>
+      <!-- Board Floor Glow & Shadow -->
+      <filter id="boardShadow" x="-10%" y="-10%" width="120%" height="120%">
+        <feDropShadow dx="0" dy="18" stdDeviation="20" flood-color="#000000" flood-opacity="0.95"/>
+      </filter>
+    </defs>
+<rect width="1100" height="850" fill="#000000"/>
+<path d="M 140 760 L 960 760 L 960 772 L 140 772 Z" fill="#030804" filter="url(#boardShadow)"/>
+<path d="
+      M 156 80 
+      L 944 80 Q 960 80 960 96
+      L 960 744 Q 960 760 944 760
+      L 356 760
+      L 356 718 Q 356 706 344 706
+      L 296 706 Q 284 706 284 718
+      L 284 760
+      L 156 760 Q 140 760 140 744
+      L 140 96 Q 140 80 156 80 Z
+    " fill="url(#pcbMatteGreen)" stroke="#22543d" stroke-width="2" filter="url(#boardShadow)"/>
+<path d="M 360 240 L 620 400" fill="none" stroke="#2d6a4f" stroke-width="3" opacity="0.6"/>
+<path d="M 360 255 L 620 415" fill="none" stroke="#2d6a4f" stroke-width="3" opacity="0.6"/>
+<path d="M 360 270 L 620 430" fill="none" stroke="#2d6a4f" stroke-width="3" opacity="0.6"/>
+<path d="M 700 400 L 780 360 L 780 300" fill="none" stroke="#2d6a4f" stroke-width="3" opacity="0.6"/>
+<path d="M 700 420 L 800 380 L 800 300" fill="none" stroke="#2d6a4f" stroke-width="3" opacity="0.6"/>
+<path d="M 700 440 L 820 400 L 820 300" fill="none" stroke="#2d6a4f" stroke-width="3" opacity="0.6"/>
+<path d="M 630 500 L 630 600" fill="none" stroke="#2d6a4f" stroke-width="3" opacity="0.6"/>
+<path d="M 650 500 L 650 600" fill="none" stroke="#2d6a4f" stroke-width="3" opacity="0.6"/>
+<path d="M 670 500 L 670 600" fill="none" stroke="#2d6a4f" stroke-width="3" opacity="0.6"/>
+<path d="M 690 500 L 690 600" fill="none" stroke="#2d6a4f" stroke-width="3" opacity="0.6"/>
+<path d="M 520 420 L 590 420" fill="none" stroke="#2d6a4f" stroke-width="3" opacity="0.6"/>
+<path d="M 520 440 L 590 440" fill="none" stroke="#2d6a4f" stroke-width="3" opacity="0.6"/>
+<path d="
+      M 645 160
+      L 735 160
+      Q 735 215 690 255
+      Q 645 215 645 160 Z
+    " fill="url(#enigGold)" filter="url(#softShadow)"/>
+<path d="
+      M 660 170
+      L 720 170
+      L 710 195
+      L 698 195
+      L 698 225
+      L 682 225
+      L 682 195
+      L 670 195 Z
+    " fill="#142c1b"/>
+<g filter="url(#softShadow)">
+<rect x="205" y="120" width="110" height="70" rx="14" fill="url(#usbSilver)" stroke="#ffffff" stroke-width="1.5"/>
+<rect x="218" y="135" width="84" height="40" rx="10" fill="#0b1120" stroke="#334155" stroke-width="2"/>
+<rect x="232" y="149" width="56" height="12" rx="3" fill="#38bdf8" stroke="#0284c7" stroke-width="1"/>
+<rect x="238.0" y="151" width="3.5" height="8" rx="0.8" fill="url(#enigGold)"/>
+<rect x="244.2" y="151" width="3.5" height="8" rx="0.8" fill="url(#enigGold)"/>
+<rect x="250.4" y="151" width="3.5" height="8" rx="0.8" fill="url(#enigGold)"/>
+<rect x="256.6" y="151" width="3.5" height="8" rx="0.8" fill="url(#enigGold)"/>
+<rect x="262.8" y="151" width="3.5" height="8" rx="0.8" fill="url(#enigGold)"/>
+<rect x="269.0" y="151" width="3.5" height="8" rx="0.8" fill="url(#enigGold)"/>
+<rect x="275.2" y="151" width="3.5" height="8" rx="0.8" fill="url(#enigGold)"/>
+<rect x="281.4" y="151" width="3.5" height="8" rx="0.8" fill="url(#enigGold)"/>
+<rect x="206" y="185" width="12" height="15" rx="2" fill="url(#enigGold)"/>
+<rect x="302" y="185" width="12" height="15" rx="2" fill="url(#enigGold)"/>
+</g>
+<g filter="url(#softShadow)">
+<rect x="525.0" y="365.0" width="110" height="110" rx="6" fill="url(#chipBody)" stroke="#374151" stroke-width="1"/>
+<circle cx="539.0" cy="379.0" r="5" fill="#111827" stroke="#4b5563" stroke-width="1.5"/>
+<rect x="533.0" y="351.0" width="4" height="14" fill="url(#enigGold)"/>
+<rect x="533.0" y="475.0" width="4" height="14" fill="url(#enigGold)"/>
+<rect x="511.0" y="373.0" width="14" height="4" fill="url(#enigGold)"/>
+<rect x="635.0" y="373.0" width="14" height="4" fill="url(#enigGold)"/>
+<rect x="541.2" y="351.0" width="4" height="14" fill="url(#enigGold)"/>
+<rect x="541.2" y="475.0" width="4" height="14" fill="url(#enigGold)"/>
+<rect x="511.0" y="381.2" width="14" height="4" fill="url(#enigGold)"/>
+<rect x="635.0" y="381.2" width="14" height="4" fill="url(#enigGold)"/>
+<rect x="549.4" y="351.0" width="4" height="14" fill="url(#enigGold)"/>
+<rect x="549.4" y="475.0" width="4" height="14" fill="url(#enigGold)"/>
+<rect x="511.0" y="389.4" width="14" height="4" fill="url(#enigGold)"/>
+<rect x="635.0" y="389.4" width="14" height="4" fill="url(#enigGold)"/>
+<rect x="557.6" y="351.0" width="4" height="14" fill="url(#enigGold)"/>
+<rect x="557.6" y="475.0" width="4" height="14" fill="url(#enigGold)"/>
+<rect x="511.0" y="397.6" width="14" height="4" fill="url(#enigGold)"/>
+<rect x="635.0" y="397.6" width="14" height="4" fill="url(#enigGold)"/>
+<rect x="565.8" y="351.0" width="4" height="14" fill="url(#enigGold)"/>
+<rect x="565.8" y="475.0" width="4" height="14" fill="url(#enigGold)"/>
+<rect x="511.0" y="405.8" width="14" height="4" fill="url(#enigGold)"/>
+<rect x="635.0" y="405.8" width="14" height="4" fill="url(#enigGold)"/>
+<rect x="574.0" y="351.0" width="4" height="14" fill="url(#enigGold)"/>
+<rect x="574.0" y="475.0" width="4" height="14" fill="url(#enigGold)"/>
+<rect x="511.0" y="414.0" width="14" height="4" fill="url(#enigGold)"/>
+<rect x="635.0" y="414.0" width="14" height="4" fill="url(#enigGold)"/>
+<rect x="582.2" y="351.0" width="4" height="14" fill="url(#enigGold)"/>
+<rect x="582.2" y="475.0" width="4" height="14" fill="url(#enigGold)"/>
+<rect x="511.0" y="422.2" width="14" height="4" fill="url(#enigGold)"/>
+<rect x="635.0" y="422.2" width="14" height="4" fill="url(#enigGold)"/>
+<rect x="590.4" y="351.0" width="4" height="14" fill="url(#enigGold)"/>
+<rect x="590.4" y="475.0" width="4" height="14" fill="url(#enigGold)"/>
+<rect x="511.0" y="430.4" width="14" height="4" fill="url(#enigGold)"/>
+<rect x="635.0" y="430.4" width="14" height="4" fill="url(#enigGold)"/>
+<rect x="598.6" y="351.0" width="4" height="14" fill="url(#enigGold)"/>
+<rect x="598.6" y="475.0" width="4" height="14" fill="url(#enigGold)"/>
+<rect x="511.0" y="438.6" width="14" height="4" fill="url(#enigGold)"/>
+<rect x="635.0" y="438.6" width="14" height="4" fill="url(#enigGold)"/>
+<rect x="606.8" y="351.0" width="4" height="14" fill="url(#enigGold)"/>
+<rect x="606.8" y="475.0" width="4" height="14" fill="url(#enigGold)"/>
+<rect x="511.0" y="446.8" width="14" height="4" fill="url(#enigGold)"/>
+<rect x="635.0" y="446.8" width="14" height="4" fill="url(#enigGold)"/>
+<rect x="615.0" y="351.0" width="4" height="14" fill="url(#enigGold)"/>
+<rect x="615.0" y="475.0" width="4" height="14" fill="url(#enigGold)"/>
+<rect x="511.0" y="455.0" width="14" height="4" fill="url(#enigGold)"/>
+<rect x="635.0" y="455.0" width="14" height="4" fill="url(#enigGold)"/>
+<rect x="623.2" y="351.0" width="4" height="14" fill="url(#enigGold)"/>
+<rect x="623.2" y="475.0" width="4" height="14" fill="url(#enigGold)"/>
+<rect x="511.0" y="463.2" width="14" height="4" fill="url(#enigGold)"/>
+<rect x="635.0" y="463.2" width="14" height="4" fill="url(#enigGold)"/>
+<text x="580" y="416" text-anchor="middle" fill="#9ca3af" font-size="11" font-weight="700">YANTRA-DSP</text>
+<text x="580" y="434" text-anchor="middle" fill="#6b7280" font-size="9">ESP32-CORE</text>
+<text x="507.0" y="493.0" fill="url(#enigGold)" font-size="16" font-weight="bold">U2</text>
+</g>
+<g filter="url(#softShadow)">
+<rect x="232" y="432" width="76" height="96" rx="5" fill="url(#chipBody)" stroke="#374151" stroke-width="1"/>
+<circle cx="248" cy="448" r="4" fill="#111827"/>
+<rect x="214" y="444" width="18" height="8" rx="2" fill="url(#enigGold)"/>
+<rect x="308" y="444" width="18" height="8" rx="2" fill="url(#enigGold)"/>
+<rect x="214" y="465" width="18" height="8" rx="2" fill="url(#enigGold)"/>
+<rect x="308" y="465" width="18" height="8" rx="2" fill="url(#enigGold)"/>
+<rect x="214" y="486" width="18" height="8" rx="2" fill="url(#enigGold)"/>
+<rect x="308" y="486" width="18" height="8" rx="2" fill="url(#enigGold)"/>
+<rect x="214" y="507" width="18" height="8" rx="2" fill="url(#enigGold)"/>
+<rect x="308" y="507" width="18" height="8" rx="2" fill="url(#enigGold)"/>
+<text x="270" y="484" text-anchor="middle" fill="#9ca3af" font-size="9" font-weight="bold">W25Q64</text>
+</g>
+<g filter="url(#softShadow)">
+<rect x="691" y="402" width="48" height="36" rx="4" fill="url(#crystalBody)" stroke="#a16207" stroke-width="1.5"/>
+<rect x="695" y="405" width="40" height="30" rx="3" fill="url(#usbSilver)"/>
+<text x="715" y="424" text-anchor="middle" fill="#0f172a" font-size="8" font-weight="bold">16.000</text>
+<text x="745" y="428" fill="url(#enigGold)" font-size="16" font-weight="bold">Y1</text>
+<rect x="701" y="446" width="10" height="18" rx="2" fill="#d97706" stroke="#ffffff" stroke-width="1"/>
+<text x="701" y="478" text-anchor="middle" fill="url(#enigGold)" font-size="11" font-weight="bold">C19</text>
+<rect x="701" y="378" width="10" height="18" rx="2" fill="#d97706" stroke="#ffffff" stroke-width="1"/>
+<text x="701" y="372" text-anchor="middle" fill="url(#enigGold)" font-size="11" font-weight="bold">C20</text>
+</g>
+<rect x="826" y="295" width="28" height="160" rx="4" fill="#0d1f13" stroke="url(#enigGold)" stroke-width="1.5"/>
+<circle cx="840" cy="320" r="9" fill="url(#enigGold)" filter="url(#softShadow)"/>
+<circle cx="840" cy="320" r="4.5" fill="#000000"/>
+<text x="818" y="324" text-anchor="end" fill="url(#enigGold)" font-size="12" font-weight="bold">RUN</text>
+<circle cx="840" cy="348" r="9" fill="url(#enigGold)" filter="url(#softShadow)"/>
+<circle cx="840" cy="348" r="4.5" fill="#000000"/>
+<text x="818" y="352" text-anchor="end" fill="url(#enigGold)" font-size="12" font-weight="bold">SWDIO</text>
+<circle cx="840" cy="376" r="9" fill="url(#enigGold)" filter="url(#softShadow)"/>
+<circle cx="840" cy="376" r="4.5" fill="#000000"/>
+<text x="818" y="380" text-anchor="end" fill="url(#enigGold)" font-size="12" font-weight="bold">SWCLK</text>
+<circle cx="840" cy="404" r="9" fill="url(#enigGold)" filter="url(#softShadow)"/>
+<circle cx="840" cy="404" r="4.5" fill="#000000"/>
+<text x="818" y="408" text-anchor="end" fill="url(#enigGold)" font-size="12" font-weight="bold">GND</text>
+<circle cx="840" cy="432" r="9" fill="url(#enigGold)" filter="url(#softShadow)"/>
+<circle cx="840" cy="432" r="4.5" fill="#000000"/>
+<text x="818" y="436" text-anchor="end" fill="url(#enigGold)" font-size="12" font-weight="bold">3V3</text>
+<g filter="url(#softShadow)">
+<rect x="214.0" y="269.0" width="12" height="22" rx="2" fill="#ca8a04" stroke="#e2e8f0" stroke-width="1"/>
+<rect x="214.0" y="269.0" width="12" height="4" fill="url(#enigGold)"/>
+<rect x="214.0" y="287.0" width="12" height="4" fill="url(#enigGold)"/>
+<text x="220" y="265.0" text-anchor="middle" fill="url(#enigGold)" font-size="11" font-weight="bold">C2</text>
+</g>
+<g filter="url(#softShadow)">
+<rect x="244.0" y="269.0" width="12" height="22" rx="2" fill="#ffd700" stroke="#e2e8f0" stroke-width="1"/>
+<rect x="244.0" y="269.0" width="12" height="4" fill="url(#enigGold)"/>
+<rect x="244.0" y="287.0" width="12" height="4" fill="url(#enigGold)"/>
+<text x="250" y="265.0" text-anchor="middle" fill="url(#enigGold)" font-size="11" font-weight="bold">JP1</text>
+</g>
+<g filter="url(#softShadow)">
+<rect x="255.0" y="309.0" width="20" height="12" rx="2" fill="#1e293b" stroke="#e2e8f0" stroke-width="1"/>
+<rect x="255.0" y="309.0" width="4" height="12" fill="url(#enigGold)"/>
+<rect x="271.0" y="309.0" width="4" height="12" fill="url(#enigGold)"/>
+<text x="265" y="305.0" text-anchor="middle" fill="url(#enigGold)" font-size="11" font-weight="bold">D4</text>
+</g>
+<g filter="url(#softShadow)">
+<rect x="244.0" y="329.0" width="12" height="22" rx="2" fill="#1e293b" stroke="#e2e8f0" stroke-width="1"/>
+<rect x="244.0" y="329.0" width="12" height="4" fill="url(#enigGold)"/>
+<rect x="244.0" y="347.0" width="12" height="4" fill="url(#enigGold)"/>
+<text x="250" y="325.0" text-anchor="middle" fill="url(#enigGold)" font-size="11" font-weight="bold">R1</text>
+</g>
+<g filter="url(#softShadow)">
+<rect x="435.0" y="176.0" width="10" height="18" rx="2" fill="#ffd700" stroke="#e2e8f0" stroke-width="1"/>
+<rect x="435.0" y="176.0" width="10" height="4" fill="url(#enigGold)"/>
+<rect x="435.0" y="190.0" width="10" height="4" fill="url(#enigGold)"/>
+<text x="440" y="172.0" text-anchor="middle" fill="url(#enigGold)" font-size="11" font-weight="bold">D3</text>
+</g>
+<g filter="url(#softShadow)">
+<rect x="451.0" y="176.0" width="10" height="18" rx="2" fill="#1e293b" stroke="#e2e8f0" stroke-width="1"/>
+<rect x="451.0" y="176.0" width="10" height="4" fill="url(#enigGold)"/>
+<rect x="451.0" y="190.0" width="10" height="4" fill="url(#enigGold)"/>
+<text x="456" y="172.0" text-anchor="middle" fill="url(#enigGold)" font-size="11" font-weight="bold">R5</text>
+</g>
+<g filter="url(#softShadow)">
+<rect x="467.0" y="181.0" width="10" height="18" rx="2" fill="#ca8a04" stroke="#e2e8f0" stroke-width="1"/>
+<rect x="467.0" y="181.0" width="10" height="4" fill="url(#enigGold)"/>
+<rect x="467.0" y="195.0" width="10" height="4" fill="url(#enigGold)"/>
+<text x="472" y="177.0" text-anchor="middle" fill="url(#enigGold)" font-size="11" font-weight="bold">C1</text>
+</g>
+<g filter="url(#softShadow)">
+<rect x="496.0" y="180.0" width="28" height="20" rx="2" fill="#1e293b" stroke="#e2e8f0" stroke-width="1"/>
+<rect x="496.0" y="180.0" width="4" height="20" fill="url(#enigGold)"/>
+<rect x="520.0" y="180.0" width="4" height="20" fill="url(#enigGold)"/>
+<text x="510" y="176.0" text-anchor="middle" fill="url(#enigGold)" font-size="11" font-weight="bold">IC1</text>
+</g>
+<g filter="url(#softShadow)">
+<rect x="555.0" y="186.0" width="10" height="18" rx="2" fill="#ca8a04" stroke="#e2e8f0" stroke-width="1"/>
+<rect x="555.0" y="186.0" width="10" height="4" fill="url(#enigGold)"/>
+<rect x="555.0" y="200.0" width="10" height="4" fill="url(#enigGold)"/>
+<text x="560" y="182.0" text-anchor="middle" fill="url(#enigGold)" font-size="11" font-weight="bold">C3</text>
+</g>
+<g filter="url(#softShadow)">
+<rect x="573.0" y="186.0" width="10" height="18" rx="2" fill="#1e293b" stroke="#e2e8f0" stroke-width="1"/>
+<rect x="573.0" y="186.0" width="10" height="4" fill="url(#enigGold)"/>
+<rect x="573.0" y="200.0" width="10" height="4" fill="url(#enigGold)"/>
+<text x="578" y="182.0" text-anchor="middle" fill="url(#enigGold)" font-size="11" font-weight="bold">R2</text>
+</g>
+<g filter="url(#softShadow)">
+<rect x="591.0" y="186.0" width="10" height="18" rx="2" fill="#ca8a04" stroke="#e2e8f0" stroke-width="1"/>
+<rect x="591.0" y="186.0" width="10" height="4" fill="url(#enigGold)"/>
+<rect x="591.0" y="200.0" width="10" height="4" fill="url(#enigGold)"/>
+<text x="596" y="182.0" text-anchor="middle" fill="url(#enigGold)" font-size="11" font-weight="bold">C4</text>
+</g>
+<g filter="url(#softShadow)">
+<rect x="609.0" y="186.0" width="10" height="18" rx="2" fill="#ffd700" stroke="#e2e8f0" stroke-width="1"/>
+<rect x="609.0" y="186.0" width="10" height="4" fill="url(#enigGold)"/>
+<rect x="609.0" y="200.0" width="10" height="4" fill="url(#enigGold)"/>
+<text x="614" y="182.0" text-anchor="middle" fill="url(#enigGold)" font-size="11" font-weight="bold">D1</text>
+</g>
+<g filter="url(#softShadow)">
+<rect x="627.0" y="186.0" width="10" height="18" rx="2" fill="#1e293b" stroke="#e2e8f0" stroke-width="1"/>
+<rect x="627.0" y="186.0" width="10" height="4" fill="url(#enigGold)"/>
+<rect x="627.0" y="200.0" width="10" height="4" fill="url(#enigGold)"/>
+<text x="632" y="182.0" text-anchor="middle" fill="url(#enigGold)" font-size="11" font-weight="bold">R3</text>
+</g>
+<g filter="url(#softShadow)">
+<rect x="425.0" y="391.0" width="10" height="18" rx="2" fill="#1e293b" stroke="#e2e8f0" stroke-width="1"/>
+<rect x="425.0" y="391.0" width="10" height="4" fill="url(#enigGold)"/>
+<rect x="425.0" y="405.0" width="10" height="4" fill="url(#enigGold)"/>
+<text x="430" y="387.0" text-anchor="middle" fill="url(#enigGold)" font-size="11" font-weight="bold">R7</text>
+</g>
+<g filter="url(#softShadow)">
+<rect x="425.0" y="421.0" width="10" height="18" rx="2" fill="#1e293b" stroke="#e2e8f0" stroke-width="1"/>
+<rect x="425.0" y="421.0" width="10" height="4" fill="url(#enigGold)"/>
+<rect x="425.0" y="435.0" width="10" height="4" fill="url(#enigGold)"/>
+<text x="430" y="417.0" text-anchor="middle" fill="url(#enigGold)" font-size="11" font-weight="bold">R6</text>
+</g>
+<g filter="url(#softShadow)">
+<rect x="311.0" y="585.0" width="18" height="10" rx="2" fill="#ca8a04" stroke="#e2e8f0" stroke-width="1"/>
+<rect x="311.0" y="585.0" width="4" height="10" fill="url(#enigGold)"/>
+<rect x="325.0" y="585.0" width="4" height="10" fill="url(#enigGold)"/>
+<text x="320" y="581.0" text-anchor="middle" fill="url(#enigGold)" font-size="11" font-weight="bold">C21</text>
+</g>
+<g filter="url(#softShadow)">
+<rect x="845.0" y="576.0" width="10" height="18" rx="2" fill="#ca8a04" stroke="#e2e8f0" stroke-width="1"/>
+<rect x="845.0" y="576.0" width="10" height="4" fill="url(#enigGold)"/>
+<rect x="845.0" y="590.0" width="10" height="4" fill="url(#enigGold)"/>
+<text x="850" y="572.0" text-anchor="middle" fill="url(#enigGold)" font-size="11" font-weight="bold">C16</text>
+</g>
+<g filter="url(#softShadow)">
+<rect x="156.0" y="625" width="18" height="135" rx="4" fill="url(#enigGold)"/>
+<rect x="154.0" y="621" width="22" height="139" rx="6" fill="none" stroke="#22543d" stroke-width="1.5"/>
+<text x="165" y="615" text-anchor="end" fill="url(#enigGold)" font-size="10" font-weight="bold" transform="rotate(-90,165,615)">GPIO0</text>
+</g>
+<g filter="url(#softShadow)">
+<rect x="192.0" y="625" width="18" height="135" rx="4" fill="url(#enigGold)"/>
+<rect x="190.0" y="621" width="22" height="139" rx="6" fill="none" stroke="#22543d" stroke-width="1.5"/>
+<text x="201" y="615" text-anchor="end" fill="url(#enigGold)" font-size="10" font-weight="bold" transform="rotate(-90,201,615)">GPIO1</text>
+</g>
+<g filter="url(#softShadow)">
+<rect x="228.0" y="625" width="18" height="135" rx="4" fill="url(#enigGold)"/>
+<rect x="226.0" y="621" width="22" height="139" rx="6" fill="none" stroke="#22543d" stroke-width="1.5"/>
+<text x="237" y="615" text-anchor="end" fill="url(#enigGold)" font-size="10" font-weight="bold" transform="rotate(-90,237,615)">GPIO2</text>
+</g>
+<g filter="url(#softShadow)">
+<rect x="264.0" y="625" width="18" height="135" rx="4" fill="url(#enigGold)"/>
+<rect x="262.0" y="621" width="22" height="139" rx="6" fill="none" stroke="#22543d" stroke-width="1.5"/>
+<text x="273" y="615" text-anchor="end" fill="url(#enigGold)" font-size="10" font-weight="bold" transform="rotate(-90,273,615)">GPIO3</text>
+</g>
+<g filter="url(#softShadow)">
+<rect x="360.0" y="625" width="18" height="135" rx="4" fill="url(#enigGold)"/>
+<rect x="358.0" y="621" width="22" height="139" rx="6" fill="none" stroke="#22543d" stroke-width="1.5"/>
+<text x="369" y="615" text-anchor="end" fill="url(#enigGold)" font-size="10" font-weight="bold" transform="rotate(-90,369,615)">GPIO4</text>
+</g>
+<g filter="url(#softShadow)">
+<rect x="396.0" y="625" width="18" height="135" rx="4" fill="url(#enigGold)"/>
+<rect x="394.0" y="621" width="22" height="139" rx="6" fill="none" stroke="#22543d" stroke-width="1.5"/>
+<text x="405" y="615" text-anchor="end" fill="url(#enigGold)" font-size="10" font-weight="bold" transform="rotate(-90,405,615)">GPIO5</text>
+</g>
+<g filter="url(#softShadow)">
+<rect x="432.0" y="625" width="18" height="135" rx="4" fill="url(#enigGold)"/>
+<rect x="430.0" y="621" width="22" height="139" rx="6" fill="none" stroke="#22543d" stroke-width="1.5"/>
+<text x="441" y="615" text-anchor="end" fill="url(#enigGold)" font-size="10" font-weight="bold" transform="rotate(-90,441,615)">GPIO6</text>
+</g>
+<g filter="url(#softShadow)">
+<rect x="468.0" y="625" width="18" height="135" rx="4" fill="url(#enigGold)"/>
+<rect x="466.0" y="621" width="22" height="139" rx="6" fill="none" stroke="#22543d" stroke-width="1.5"/>
+<text x="477" y="615" text-anchor="end" fill="url(#enigGold)" font-size="10" font-weight="bold" transform="rotate(-90,477,615)">GPIO7</text>
+</g>
+<g filter="url(#softShadow)">
+<rect x="504.0" y="625" width="18" height="135" rx="4" fill="url(#enigGold)"/>
+<rect x="502.0" y="621" width="22" height="139" rx="6" fill="none" stroke="#22543d" stroke-width="1.5"/>
+<text x="513" y="615" text-anchor="end" fill="url(#enigGold)" font-size="10" font-weight="bold" transform="rotate(-90,513,615)">GPIO8</text>
+</g>
+<g filter="url(#softShadow)">
+<rect x="540.0" y="625" width="18" height="135" rx="4" fill="url(#enigGold)"/>
+<rect x="538.0" y="621" width="22" height="139" rx="6" fill="none" stroke="#22543d" stroke-width="1.5"/>
+<text x="549" y="615" text-anchor="end" fill="url(#enigGold)" font-size="10" font-weight="bold" transform="rotate(-90,549,615)">GPIO9</text>
+</g>
+<g filter="url(#softShadow)">
+<rect x="576.0" y="625" width="18" height="135" rx="4" fill="url(#enigGold)"/>
+<rect x="574.0" y="621" width="22" height="139" rx="6" fill="none" stroke="#22543d" stroke-width="1.5"/>
+<text x="585" y="615" text-anchor="end" fill="url(#enigGold)" font-size="10" font-weight="bold" transform="rotate(-90,585,615)">GPIO10</text>
+</g>
+<g filter="url(#softShadow)">
+<rect x="612.0" y="625" width="18" height="135" rx="4" fill="url(#enigGold)"/>
+<rect x="610.0" y="621" width="22" height="139" rx="6" fill="none" stroke="#22543d" stroke-width="1.5"/>
+<text x="621" y="615" text-anchor="end" fill="url(#enigGold)" font-size="10" font-weight="bold" transform="rotate(-90,621,615)">GPIO11</text>
+</g>
+<g filter="url(#softShadow)">
+<rect x="648.0" y="625" width="18" height="135" rx="4" fill="url(#enigGold)"/>
+<rect x="646.0" y="621" width="22" height="139" rx="6" fill="none" stroke="#22543d" stroke-width="1.5"/>
+<text x="657" y="615" text-anchor="end" fill="url(#enigGold)" font-size="10" font-weight="bold" transform="rotate(-90,657,615)">GPIO12</text>
+</g>
+<g filter="url(#softShadow)">
+<rect x="684.0" y="625" width="18" height="135" rx="4" fill="url(#enigGold)"/>
+<rect x="682.0" y="621" width="22" height="139" rx="6" fill="none" stroke="#22543d" stroke-width="1.5"/>
+<text x="693" y="615" text-anchor="end" fill="url(#enigGold)" font-size="10" font-weight="bold" transform="rotate(-90,693,615)">GPIO13</text>
+</g>
+<g filter="url(#softShadow)">
+<rect x="720.0" y="625" width="18" height="135" rx="4" fill="url(#enigGold)"/>
+<rect x="718.0" y="621" width="22" height="139" rx="6" fill="none" stroke="#22543d" stroke-width="1.5"/>
+<text x="729" y="615" text-anchor="end" fill="url(#enigGold)" font-size="10" font-weight="bold" transform="rotate(-90,729,615)">GPIO14</text>
+</g>
+<g filter="url(#softShadow)">
+<rect x="756.0" y="625" width="18" height="135" rx="4" fill="url(#enigGold)"/>
+<rect x="754.0" y="621" width="22" height="139" rx="6" fill="none" stroke="#22543d" stroke-width="1.5"/>
+<text x="765" y="615" text-anchor="end" fill="url(#enigGold)" font-size="10" font-weight="bold" transform="rotate(-90,765,615)">GPIO15</text>
+</g>
+<g filter="url(#softShadow)">
+<rect x="792.0" y="625" width="18" height="135" rx="4" fill="url(#enigGold)"/>
+<rect x="790.0" y="621" width="22" height="139" rx="6" fill="none" stroke="#22543d" stroke-width="1.5"/>
+<text x="801" y="615" text-anchor="end" fill="url(#enigGold)" font-size="10" font-weight="bold" transform="rotate(-90,801,615)">3V3</text>
+</g>
+<g filter="url(#softShadow)">
+<rect x="828.0" y="625" width="18" height="135" rx="4" fill="url(#enigGold)"/>
+<rect x="826.0" y="621" width="22" height="139" rx="6" fill="none" stroke="#22543d" stroke-width="1.5"/>
+<text x="837" y="615" text-anchor="end" fill="url(#enigGold)" font-size="10" font-weight="bold" transform="rotate(-90,837,615)">GND</text>
+</g>
+</svg>
