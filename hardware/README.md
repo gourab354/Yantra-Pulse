@@ -24,6 +24,11 @@
 
 ## 2. 3D Printable Industrial Enclosure & CAD Renders
 
+#### Standalone 3D CAD Product Model (Viewport Render):
+<p align="center">
+  <img src="Pics/yantra_pulse_cad_product_render.jpg" alt="Yantra-Pulse Standalone 3D CAD Product Model" width="550" />
+</p>
+
 #### Prototype SensorPod Enclosure Deployed on Industrial Motor:
 ![Yantra-Pulse Enclosure Motor Mount Deployment](Pics/yantra_pulse_prototype_enclosure.jpg)
 
