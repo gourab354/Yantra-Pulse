@@ -14,23 +14,15 @@
 #### Complete Board Layout Preview (F.Cu, B.Cu, Silkscreen & Drill Vias):
 ![Yantra-Pulse Layout Preview](Pics/yantra_pulse_layout_preview.png)
 
-#### KiCad CAD Layer View (Red F.Cu Copper Zones with Thermal Relief Spokes & Green B.Cu Tracks):
-![Front Copper CAD View](Pics/FRONT_COPPER.svg)
-
-#### Back Copper Ground Shield (B.Cu - Solid Ground Pour & Switching Return):
-![Back Copper Ground Layer](Pics/BACK_COPPER.svg)
+> 🌐 **Interactive Web Inspector:** Open [`hardware/Pics/interactive_pcb_viewer.html`](Pics/interactive_pcb_viewer.html) in any browser to inspect copper layers, traces, and ground shields interactively!
 
 ---
 
 ## 2. 3D Printable Industrial Enclosure & CAD Renders
 
-#### Standalone 3D CAD Product Model (Viewport Render):
-<p align="center">
-  <img src="Pics/yantra_pulse_cad_product_render.jpg" alt="Yantra-Pulse Standalone 3D CAD Product Model" width="550" />
-</p>
-
-#### Prototype SensorPod Enclosure Deployed on Industrial Motor:
-![Yantra-Pulse Enclosure Motor Mount Deployment](Pics/yantra_pulse_prototype_enclosure.jpg)
+| Standalone 3D CAD Product Model (Viewport Style) | Prototype SensorPod Deployed on Industrial Motor |
+| :---: | :---: |
+| <img src="Pics/yantra_pulse_cad_product_render.jpg" alt="Yantra-Pulse Standalone 3D CAD Product Model" width="450" /> | <img src="Pics/yantra_pulse_prototype_enclosure.jpg" alt="Yantra-Pulse Enclosure Motor Mount Deployment" width="550" /> |
 
 #### 3D STL CAD Model Views:
 | Assembled Isometric View ($87.0 \times 63.0 \times 33.0\text{ mm}$) | Exploded Assembly & Standoff Alignment |

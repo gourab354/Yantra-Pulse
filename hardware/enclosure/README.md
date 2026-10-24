@@ -9,13 +9,9 @@
 
 ## 📸 Visual Gallery & 3D CAD Renders
 
-#### Standalone 3D CAD Product Model (Fusion 360 / SolidWorks Viewport Style):
-<p align="center">
-  <img src="yantra_pulse_cad_product_render.jpg" alt="Yantra-Pulse Standalone 3D CAD Product Model" width="550" />
-</p>
-
-#### Real-World Deployment Preview (Rugged IP65 Enclosure on Induction Motor):
-![Yantra-Pulse Enclosure Motor Mount Deployment](yantra_pulse_prototype_enclosure.jpg)
+| Standalone 3D CAD Product Model (Viewport Style) | Real-World Deployment Preview on Industrial Motor |
+| :---: | :---: |
+| <img src="yantra_pulse_cad_product_render.jpg" alt="Yantra-Pulse Standalone 3D CAD Product Model" width="450" /> | <img src="yantra_pulse_prototype_enclosure.jpg" alt="Yantra-Pulse Enclosure Motor Mount Deployment" width="550" /> |
 
 #### 3D STL CAD Model Views:
 | Assembled Isometric View ($87.0 \times 63.0 \times 33.0\text{ mm}$) | Exploded Assembly & Standoff Alignment |

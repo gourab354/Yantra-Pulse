@@ -20,24 +20,15 @@
 #### 80 x 56 mm 2-Layer KiCad Production Layout Preview:
 ![Yantra-Pulse PCB Layout Preview](hardware/Pics/yantra_pulse_layout_preview.png)
 
-#### KiCad CAD Layer Views (Red F.Cu Copper Zones & Green B.Cu Ground Shield):
-| Top Copper (F.Cu) & Routing | Bottom Copper (B.Cu) Solid Ground Shield |
-| :---: | :---: |
-| ![Front Copper CAD View](hardware/Pics/FRONT_COPPER.svg) | ![Back Copper Ground Layer](hardware/Pics/BACK_COPPER.svg) |
-
 > 🌐 **Interactive Web Inspector:** Open [`hardware/Pics/interactive_pcb_viewer.html`](hardware/Pics/interactive_pcb_viewer.html) in any browser to inspect layers, zoom/pan, and examine traces with zero software installation required!
 
 ---
 
 ## 📦 Industrial Enclosure & 3D CAD Showcase (Watertight STL)
 
-#### Standalone 3D CAD Product Model (Fusion 360 / SolidWorks Viewport Style):
-<p align="center">
-  <img src="hardware/Pics/yantra_pulse_cad_product_render.jpg" alt="Yantra-Pulse Standalone 3D CAD Product Model" width="550" />
-</p>
-
-#### Field Deployment Prototype: Rugged IP65 Enclosure on Induction Motor
-![Yantra-Pulse Enclosure Motor Mount Deployment](hardware/Pics/yantra_pulse_prototype_enclosure.jpg)
+| Standalone 3D CAD Product Model (Viewport Style) | Field Deployment Prototype (Mounted on Motor) |
+| :---: | :---: |
+| <img src="hardware/Pics/yantra_pulse_cad_product_render.jpg" alt="Yantra-Pulse Standalone 3D CAD Product Model" width="450" /> | <img src="hardware/Pics/yantra_pulse_prototype_enclosure.jpg" alt="Yantra-Pulse Enclosure Motor Mount Deployment" width="550" /> |
 
 #### 3D STL CAD Model Views (Base, Lid & Assembly):
 | Assembled Isometric View ($87.0 \times 63.0 \times 33.0\text{ mm}$) | Exploded Assembly & Internal Standoff Alignment |
