@@ -1,6 +1,6 @@
 # Yantra-Pulse
 ### Retrofit Predictive Maintenance Pod for MSME Industrial Belts
-*Designed for small manufacturing clusters: Howrah, Liluah, Belur (Foundries, Lathes, Blowers & Pumps)*
+*Designed for small manufacturing clusters: Foundries, Lathes, Blowers & Pumps*
 
 ---
 
