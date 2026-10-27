@@ -20,11 +20,11 @@
 #### 80 x 56 mm 2-Layer KiCad Production Layout Preview:
 ![Yantra-Pulse PCB Layout Preview](hardware/Pics/yantra_pulse_layout_preview.png)
 
-> 🌐 **Interactive Web Inspector:** Open [`hardware/Pics/interactive_pcb_viewer.html`](hardware/Pics/interactive_pcb_viewer.html) in any browser to inspect layers, zoom/pan, and examine traces with zero software installation required!
+>  **Interactive Web Inspector:** Open [`hardware/Pics/interactive_pcb_viewer.html`](hardware/Pics/interactive_pcb_viewer.html) in any browser to inspect layers, zoom/pan, and examine traces with zero software installation required!
 
 ---
 
-## 📦 Industrial Enclosure & 3D CAD Showcase (Watertight STL)
+##  Industrial Enclosure & 3D CAD Showcase (Watertight STL)
 
 | Standalone 3D CAD Product Model (Viewport Style) | Field Deployment Prototype (Mounted on Motor) |
 | :---: | :---: |
@@ -43,8 +43,8 @@
   * Base Chassis: [`hardware/enclosure/YantraPulse_Base.stl`](hardware/enclosure/YantraPulse_Base.stl)
   * Top Cover: [`hardware/enclosure/YantraPulse_Lid.stl`](hardware/enclosure/YantraPulse_Lid.stl)
   * Full Mated Assembly: [`hardware/enclosure/YantraPulse_Assembly.stl`](hardware/enclosure/YantraPulse_Assembly.stl)
-* 🌐 **Interactive 3D WebGL Inspector:** Open [`hardware/enclosure/enclosure_3d_viewer.html`](hardware/enclosure/enclosure_3d_viewer.html) in any browser to rotate, pan, toggle wireframe, and inspect models directly in 3D!
-* 📖 **Slicing & Assembly Guide:** See [`hardware/enclosure/README.md`](hardware/enclosure/README.md) for PETG/ABS print settings, infill density, and hardware fastener BOM.
+*  **Interactive 3D WebGL Inspector:** Open [`hardware/enclosure/enclosure_3d_viewer.html`](hardware/enclosure/enclosure_3d_viewer.html) in any browser to rotate, pan, toggle wireframe, and inspect models directly in 3D!
+*  **Slicing & Assembly Guide:** See [`hardware/enclosure/README.md`](hardware/enclosure/README.md) for PETG/ABS print settings, infill density, and hardware fastener BOM.
 
 ---
 
